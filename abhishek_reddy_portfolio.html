@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abhishek Reddy — Portfolio</title>
+  <meta name="description" content="Portfolio of Kalekurthi Abhishek Reddy — Full-Stack developer (Spring Boot, React, Java, Python)" />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --accent-2:#60a5fa; --glass: rgba(255,255,255,0.04);
+      --max-w:1100px; --radius:14px; --gap:18px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;color:#e6eef6;overflow-x:hidden}
+    body{
+      background: linear-gradient(-45deg, #0f1724, #1e293b, #334155, #475569);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      position: relative;
+    }
+    body::before{
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    a{color:var(--accent-2);text-decoration:none}
+    .wrap{max-width:var(--max-w);margin:38px auto;padding:28px;animation: fadeInUp 1s ease-out}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;animation: slideInDown 0.8s ease-out}
+    .brand{display:flex;gap:14px;align-items:center}
+    .avatar{
+      width:64px;height:64px;border-radius:12px;
+      background:var(--gradient-1);display:grid;place-items:center;font-weight:700;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    }
+    .brand h1{margin:0;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{
+      padding:8px 12px;border-radius:10px;color:var(--muted);font-size:14px;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    nav a::before{
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    nav a:hover::before{left: 100%}
+    nav a:hover{color: var(--accent-2); transform: translateY(-2px);}
+    nav a.primary{
+      background:var(--gradient-2);color:#fff;font-weight:600;
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    nav a.primary:hover{
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(240, 147, 251, 0.5);
+    }
+
+    .hero{
+      display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px); padding:20px; border-radius:var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: slideInLeft 1.2s ease-out;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .intro h2{margin:0 0 8px 0;font-size:26px;animation: fadeInUp 1.4s ease-out}
+    .intro p{margin:0;color:var(--muted);line-height:1.5;animation: fadeInUp 1.6s ease-out}
+    .cta{margin-top:16px;display:flex;gap:12px;animation: fadeInUp 1.8s ease-out}
+    .btn{
+      display:inline-block;padding:10px 16px;border-radius:10px;
+      background:var(--gradient-3);color:#fff;font-weight:600;border:none;cursor:pointer;
+      transition:all 0.3s ease; position: relative; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+    .btn::before{
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn:hover::before{left: 100%}
+    .btn:hover{
+      transform:translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+    }
+    .btn.ghost{
+      background:transparent;border:1px solid var(--accent-2);color:var(--accent-2);
+      box-shadow: 0 4px 15px rgba(96, 165, 250, 0.2);
+    }
+    .btn.ghost:hover{
+      background:var(--gradient-3);color:#fff;border-color:transparent;
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+    }
+
+    .card{
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px); padding:18px; border-radius:12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease; animation: fadeInUp 1s ease-out;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .card:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .sections{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;animation: fadeInUp 1.4s ease-out}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project{
+      padding:12px;border-radius:10px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease; animation: slideInLeft 1.2s ease-out;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .project:nth-child(2){animation-delay: 0.2s}
+    .project:nth-child(3){animation-delay: 0.4s}
+    .project:hover{
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    }
+    .project h4{margin:0 0 6px 0;color: var(--accent-2)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{
+      background:var(--gradient-4);padding:6px 8px;border-radius:8px;
+      font-size:12px;color:#fff;font-weight:500;
+      box-shadow: 0 2px 8px rgba(67, 233, 123, 0.3);
+      transition: all 0.3s ease;
+    }
+    .tag:hover{
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(67, 233, 123, 0.5);
+    }
+
+    aside .card + .card{margin-top:16px}
+    aside .card{animation: slideInRight 1.2s ease-out}
+    aside .card:nth-child(2){animation-delay: 0.2s}
+    aside .card:nth-child(3){animation-delay: 0.4s}
+    aside .card:nth-child(4){animation-delay: 0.6s}
+    
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{
+      padding:8px 10px;border-radius:10px;
+      background:var(--gradient-1);font-size:13px;color:#fff;font-weight:500;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease; animation: fadeInUp 1s ease-out;
+    }
+    .skill:nth-child(1){animation-delay: 0.1s}
+    .skill:nth-child(2){animation-delay: 0.2s}
+    .skill:nth-child(3){animation-delay: 0.3s}
+    .skill:nth-child(4){animation-delay: 0.4s}
+    .skill:nth-child(5){animation-delay: 0.5s}
+    .skill:nth-child(6){animation-delay: 0.6s}
+    .skill:nth-child(7){animation-delay: 0.7s}
+    .skill:nth-child(8){animation-delay: 0.8s}
+    .skill:hover{
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+    }
+
+    footer{
+      margin-top:40px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+      animation: fadeInUp 2s ease-out;
+    }
+
+    @media (max-width:980px){
+      .hero,.sections{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    .link-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .pill{
+      padding:6px 10px;border-radius:12px;
+      background:var(--gradient-2);font-size:13px;color:#fff;font-weight:500;
+      box-shadow: 0 2px 8px rgba(240, 147, 251, 0.3);
+      transition: all 0.3s ease; animation: fadeInUp 1s ease-out;
+    }
+    .pill:hover{
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(240, 147, 251, 0.5);
+    }
+    .contact-form{display:flex;flex-direction:column;gap:8px;animation: fadeInUp 1.8s ease-out}
+    input,textarea{
+      background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+      padding:10px;border-radius:8px;color:#e6eef6;transition:all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    input:focus,textarea:focus{
+      outline:none;border-color:var(--accent-2);
+      box-shadow:0 0 0 2px rgba(96,165,250,0.2);
+      background:rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    input::placeholder,textarea::placeholder{color:rgba(230,238,246,0.5)}
+    .socials{display:flex;gap:10px;animation: fadeInUp 1.6s ease-out}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">AR</div>
+        <div>
+          <h1>Kalekurthi Abhishek Reddy</h1>
+          <div style="color:var(--muted);font-size:13px">B.Tech CSE • Full-Stack Developer • Spring Boot & React</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a class="primary" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero card">
+      <div class="intro">
+        <h2>Hi, I’m Abhishek — I build full-stack apps that solve real problems.</h2>
+        <p>I’m a Computer Science Engineering graduate from SRMIST Chennai (KTR). I enjoy building backend systems with Spring Boot and connecting them to fast, responsive React frontends. My projects focus on practical automation, performance, and clean UX.</p>
+
+        <div class="cta">
+          <a class="btn" href="https://github.com/akalekurthi" target="_blank" rel="noopener noreferrer">View My GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/kalekurthi-abhishek-reddy-b66b25241/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Quick Info</h3>
+          <p style="color:var(--muted);margin:6px 0">B.Tech CSE (2021–25) — SRMIST Chennai</p>
+          <div class="link-row">
+            <div class="pill">Email: <a href="mailto:abhishekreddykalekurthi@gmail.com">abhishekreddykalekurthi@gmail.com</a></div>
+          </div>
+          <div class="link-row" style="margin-top:10px">
+            <a class="pill" href="https://github.com/akalekurthi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="pill" href="https://www.linkedin.com/in/kalekurthi-abhishek-reddy-b66b25241/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Education</h4>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">B.Tech CSE — SRMIST Chennai (86%)</div>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">Senior Secondary — 86% | Secondary — 95%</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="experience" class="card" style="margin-top:16px">
+      <h3>Experience</h3>
+      <div style="margin-top:8px;color:var(--muted);">
+        <strong>Software Development Intern — Supernest.ai</strong>
+        <div style="font-size:13px;margin-top:6px">Feb 2025 – May 2025</div>
+        <ul style="color:var(--muted);font-size:13px">
+          <li>Built Spring Boot + React modules for tenant onboarding, rent tracking and complaints.</li>
+          <li>Designed RESTful APIs and improved frontend responsiveness.</li>
+          <li>Worked in an Agile team with cross-functional members.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="sections">
+      <main>
+        <section id="about" class="card">
+          <h3>About Me</h3>
+          <p style="color:var(--muted);margin-top:8px">I build end-to-end web applications using Spring Boot for robust backend services and React.js for smooth, responsive frontends. I enjoy solving problems with efficient data structures and writing clean, testable code. I'm looking for opportunities to contribute to product development and learn from real-world engineering teams.</p>
+
+          <h4 style="margin-top:16px">What I like to work on</h4>
+          <div class="tags">
+            <div class="tag">Full-Stack Apps</div>
+            <div class="tag">REST APIs</div>
+            <div class="tag">Algorithms & DSA</div>
+            <div class="tag">System Design</div>
+          </div>
+        </section>
+
+        <section id="projects" class="card" style="margin-top:16px">
+          <h3>Selected Projects</h3>
+          <div class="projects" style="margin-top:12px">
+
+            <div class="project">
+              <h4>Smart Expense Tracker</h4>
+              <div style="color:var(--muted);font-size:14px">Spring Boot • React • Trie • Heap • Graph</div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">A finance tracker for individuals and families with features for daily logs, budgets, and visual reports. Implements Trie for search and graph-based family settlements.</p>
+              <div class="link-row" style="margin-top:8px">
+                <a href="https://github.com/akalekurthi/Smart-Expense-Tracker" target="_blank" rel="noopener noreferrer">View Repo</a>
+              </div>
+            </div>
+
+            <div class="project">
+              <h4>Medicine Finder</h4>
+              <div style="color:var(--muted);font-size:14px">React • Shortest-Path • Autocomplete</div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Search for nearby pharmacies and medicines — includes autocomplete and ranking algorithms for accurate results. Responsive UI for mobile and desktop.</p>
+              <div class="link-row" style="margin-top:8px">
+                <a href="https://github.com/akalekurthi/Medicine-Finder" target="_blank" rel="noopener noreferrer">View Repo</a>
+              </div>
+            </div>
+
+            <div class="project">
+              <h4>Autocomplete Engine</h4>
+              <div style="color:var(--muted);font-size:14px">Java • Spring Boot • Trie • Priority Queue</div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">A backend service to return real-time query suggestions with low latency and scalable performance.</p>
+              <div class="link-row" style="margin-top:8px">
+                <a href="https://github.com/akalekurthi/Autocomplete-Engine" target="_blank" rel="noopener noreferrer">View Repo</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h4>Skills</h4>
+          <div class="skills" style="margin-top:8px">
+            <div class="skill">Java</div>
+            <div class="skill">Python</div>
+            <div class="skill">Spring Boot</div>
+            <div class="skill">React.js</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Docker</div>
+            <div class="skill">Git</div>
+            <div class="skill">JUnit</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Certifications</h4>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">
+            • Python for Data Science — Coursera (Apr 2024)<br />
+            • Data Analytics Essentials — Cisco (Nov 2024)<br />
+            • Forage: PepsiCo Job Simulation — Advanced Software Engineering (May 2025)
+          </div>
+        </div>
+
+        <div class="card" id="contact" style="margin-top:16px">
+          <h4>Contact</h4>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Reach out for internships, project collaborations, or full-time roles.</div>
+          <div class="socials" style="margin-top:12px">
+            <a class="pill" href="mailto:abhishekreddykalekurthi@gmail.com">Email</a>
+            <a class="pill" href="https://www.linkedin.com/in/kalekurthi-abhishek-reddy-b66b25241/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="pill" href="https://github.com/akalekurthi" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <div style="margin-top:12px">
+            <form class="contact-form" onsubmit="return sendEmail(event)">
+              <label for="name" style="display:none">Your name</label>
+              <input type="text" id="name" placeholder="Your name" required aria-label="Your name" />
+              <label for="email" style="display:none">Your email</label>
+              <input type="email" id="email" placeholder="Your email" required aria-label="Your email" />
+              <label for="message" style="display:none">Message</label>
+              <textarea id="message" rows="4" placeholder="Message" required aria-label="Message"></textarea>
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Kalekurthi Abhishek Reddy
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sendEmail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = `mailto:abhishekreddykalekurthi@gmail.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+  </script>
+</body>
+</html>
